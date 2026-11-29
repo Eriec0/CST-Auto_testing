@@ -25,13 +25,13 @@ macro (model di CST) -> simpan project -> GUI: pilih desain -> tab 1 bangkitkan 
 
 ## Target dan kriteria desain bagus
 
-Pesan dosen: untuk mencari desain yang bagus, lihat RL saja. Jadi untuk demonstrasi ini:
+Untuk demonstrasi ini, kriteria desain bagus cukup RL:
 
 - **Kriteria utama: RL minimum paling negatif (S11 terdalam), dengan resonansi di dalam pita 2,4 sampai 2,6 GHz.** Di BO ini adalah fokus `match` (objective `rl_band_min_db`, diminimalkan, dengan syarat fr di pita dan directivity di fr minimal 4 dBi).
 - Cara membaca RL: lebih negatif dari -10 dB berarti cocok (ambang bandwidth); sekitar -20 dB baik; -30 dB sudah sangat baik. Nilai di bawah sekitar -40 dB biasanya hanya berarti satu frekuensi pas sekali dan peka terhadap simulasi serta toleransi.
-- Peringatan dari data Anda sendiri: pada RO4350B, mengurutkan hanya dengan RL memilih sampel 34 (RL -61,9 dB, tetapi BW hanya 98,6 MHz), sedangkan sampel 180 punya RL -26,4 dB dengan BW 228 MHz. RL terdalam tidak menjamin pita lebar,
+- Peringatan dari pengalaman pada substrat RO4350B: mengurutkan hanya dengan RL memilih sampel 34 (RL -61,9 dB, tetapi BW hanya 98,6 MHz), sedangkan sampel 180 punya RL -26,4 dB dengan BW 228 MHz. RL terdalam tidak menjamin pita lebar,
   jadi laporan tetap mencantumkan fr, BW, dan gain di samping RL.
-- Target sekunder (hanya dilaporkan, bukan syarat memilih): BW 100 MHz dan gain 3 dBi, diambil dari `CST` di file desain. Angka ini perkiraan konservatif untuk patch FR-4 berloss; ubah bersama pembimbing.
+- Target sekunder (hanya dilaporkan, bukan syarat memilih): BW 100 MHz dan gain 3 dBi, diambil dari `CST` di file desain. Angka ini perkiraan konservatif untuk patch FR-4 berloss; ubah sesuai kebutuhan aplikasi.
 
 ## Perkiraan waktu
 
@@ -119,29 +119,15 @@ Urutan pakai yang disarankan untuk demonstrasi: batch pertama tanpa opsi apa pun
 - **Pita, target, aturan geometri, parameter baru:** bukan dari GUI. Ubah `designs/eshape_fr4.py` (`BAND_GHZ`, blok `CST`, `geometry_problems`) dan, bila menyangkut model, `macros/eshape_fr4.bas`; jaga keduanya konsisten lewat `py tools\test_demo_design.py`; lalu tutup dan buka GUI lagi.
   Mengubah pita atau monitor berarti hasil lama tidak sebanding; gunakan RUN_NAME baru.
 
-## 9. Lembar catatan (isi saat berjalan)
+## 9. Kriteria berhasil
 
-| Catatan | Nilai |
-|---|---|
-| Tanggal, mesin, versi CST | |
-| Waktu per sampel (menit) | |
-| Jumlah simulasi total (LHS + BO) | |
-| Sampel dengan fr di pita 2,4 sampai 2,6 GHz | |
-| RL minimum terbaik (dB), fr, BW, gain pada desain itu | |
-| RL terbaik dari sampel LHS, dan RL terbaik setelah BO | |
-| R2 cross validation (fr, rl_min_db, bw_mhz) | |
-| Opsi tab 5 yang dipakai | |
-| Peringatan menempel batas (parameter) | |
-| Masalah, galat, atau kejutan | |
-| Apakah ada berkas kode inti yang harus diubah (harus: tidak) | |
-
-Kriteria berhasil alat: tidak ada kode inti yang diubah; seluruh alur 2 sampai 8 dijalankan lewat GUI tanpa perintah CLI; laporan terbentuk; lembar catatan terisi.
+Kriteria berhasil alat: tidak ada kode inti yang diubah; seluruh alur 2 sampai 8 dijalankan lewat GUI tanpa perintah CLI; laporan terbentuk.
 Kriteria berhasil antena (opsional, bukan syarat): RL terbaik setelah BO lebih negatif daripada RL terbaik dari sampel LHS, dengan fr di pita.
 
 ## 10. Pembersihan
 
 Hapus `data\MicrostripAntena_EShape` dan `data\_report_MicrostripAntena_EShape` bila tidak ingin ikut paket dataset (`package_dataset` menyertakan semua folder run di `data\`). Simpan salinan bila ingin dijadikan lampiran.
-Jangan menaruh demonstrasi ini di tag rilis `v1.0-fr4-ro4350b` kecuali sengaja.
+Jangan memasukkan data demonstrasi ke paket rilis dataset utama kecuali sengaja.
 
 ## Catatan
 

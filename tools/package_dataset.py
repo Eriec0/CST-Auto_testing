@@ -7,7 +7,7 @@ Kemas dataset untuk rilis (mis. unggah ke Zenodo untuk DOI). Tidak butuh CST.
 
 Isi: batch_lhs.csv tiap run di data/ (kecuali folder yang diawali garis bawah), hasil di data/_compare (pareto_front.csv, ringkasan toleransi, report.md) bila ada, laporan per desain di data/_report_* (report.md, gambar, csv) bila ada,
 README_dataset.md (definisi kolom dan target, substrat per run), dan CHECKSUMS.sha256. Kurva S11 (folder curves/) hanya ikut dengan --with-curves, dan data pola radiasi serta efisiensi (folder ff/ dan eff/, dibutuhkan untuk mereproduksi bagian 9 laporan) hanya dengan --with-ff, karena besar.
-Keluaran: release/<version>/ dan release/<version>.zip. Lisensi sengaja dibiarkan kosong untuk diisi penulis sebelum diunggah.
+Keluaran: release/<version>/ dan release/<version>.zip. Lisensi data diisi di README_dataset.md (bawaan CC BY 4.0; ubah bila perlu); kode repo berlisensi MIT.
 """
 import argparse
 import datetime
@@ -119,7 +119,7 @@ def main():
 
     md = [f"# Dataset simulasi antena mikrostrip U-slot dengan DGS dumbbell ({a.version})", "",
           f"Dibuat: {datetime.date.today().isoformat()}. Seluruh data berasal dari simulasi CST (bukan pengukuran).",
-          "Lisensi: belum ditentukan (isi sebelum diunggah, mis. CC BY 4.0).", "", "## Run", "",
+          "Lisensi data: CC BY 4.0 (kode: MIT, lihat LICENSE di repo). Ubah baris ini bila memakai lisensi lain.", "", "## Run", "",
           "| run | baris | desain | substrat | parameter geometri |", "|---|---|---|---|---|"]
     for run, n, dname, sub, params in readme_runs:
         st = f"{sub.get('material', '')}: er {sub.get('er')}, tan delta {sub.get('tand')}, h {sub.get('h')} mm (nilai di file desain)" if sub else "tidak diketahui"
@@ -149,7 +149,7 @@ def main():
         for rel in sorted(items + ["CHECKSUMS.sha256"]):
             z.write(os.path.join(dest, rel), arcname=os.path.join(a.version, rel))
     print(f"{len(items)} berkas dikemas.\nFolder: {dest}\nZip   : {zp} ({os.path.getsize(zp) / 1024:.0f} KB)")
-    print("Langkah berikutnya: isi lisensi di README_dataset.md, lalu unggah ke Zenodo (opsional) dan catat DOI di README repo.")
+    print("Langkah berikutnya: periksa lisensi di README_dataset.md, lalu unggah ke Zenodo (opsional) dan catat DOI di README repo.")
 
 
 if __name__ == "__main__":

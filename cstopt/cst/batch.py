@@ -152,12 +152,13 @@ def prepare_out_csv(path, replace_old=False):
         return True
     only_old = [c for c in header if c not in ed.FIELDS]
     only_new = [c for c in ed.FIELDS if c not in header]
-    print(f"[error] header CSV hasil berbeda dari yang diharapkan desain/konfigurasi saat ini: {path}\n"
-          f"  hanya di CSV   : {only_old}\n  hanya di konfigurasi: {only_new}\n"
-          "  Periksa --design (dan --extra-params). File TIDAK diubah.\n"
-          "  Bila memang ingin memulai CSV baru, jalankan lagi dengan --replace-old-csv (CSV lama disimpan, bukan dihapus).")
+    detail = f"  hanya di CSV   : {only_old}\n  hanya di konfigurasi: {only_new}"
     if not replace_old:
+        print(f"[error] header CSV hasil berbeda dari yang diharapkan desain/konfigurasi saat ini: {path}\n{detail}\n"
+              "  Periksa --design (dan --extra-params). File TIDAK diubah.\n"
+              "  Bila memang ingin memulai CSV baru, jalankan lagi dengan --replace-old-csv (CSV lama disimpan, bukan dihapus).")
         return False
+    print(f"[info] header CSV hasil berbeda, CSV lama akan disimpan dan CSV baru dibuat.\n{detail}")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     new_name = path.replace(".csv", f"_lama_{stamp}.csv")
     os.rename(path, new_name)

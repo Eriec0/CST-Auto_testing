@@ -29,7 +29,7 @@ from scipy.stats import qmc        # noqa: E402
 
 from cstopt.ml import core as mc   # noqa: E402
 
-# acuan temuan sebelumnya pada FR-4 (135 sampel), dari RENCANA_LANJUTAN.md P1-4
+# acuan temuan sebelumnya pada FR-4 (135 sampel), dari analisis awal pada data FR-4
 REF_FR4_ARD_BW = {"WU": 0.218, "PU": 0.127, "LU": 0.121, "Lp": 0.118, "LD": 0.108}
 REF_FR4_CORR = {"WD": +0.85, "Lp": -0.77}
 

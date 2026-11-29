@@ -2,7 +2,7 @@
 
   py tools\\test_bounds.py
 Memakai desain bawaan (FR-4). Berkas override yang sudah ada dicadangkan lalu dipulihkan. Uji regresi `suggest` seed 0 tetap lewat compare_csv.py
-(lihat PROGRESS.md): tanpa override, dan setelah `py main.py bounds --reset`, hasilnya harus IDENTIK.
+: tanpa override, dan setelah `py main.py bounds --reset`, hasilnya harus IDENTIK.
 """
 import os
 import shutil

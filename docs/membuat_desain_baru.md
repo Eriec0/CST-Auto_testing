@@ -47,7 +47,7 @@ py main.py suggest --design nama_desain -q 5         # kandidat BO, lalu py main
 py main.py pareto --runs <RUN>                       # front Pareto, hypervolume, knee
 ```
 
-Uji kecil dulu: `run --limit 1`, lalu sisanya. Ke substrat lain sebagai seed: `tools/make_seeds.py`. Peringatan: `suggest` untuk fokus selain tahap otomatis sebaiknya memakai `--region-auto` dan `--margin` (lihat `CLAUDE.md`).
+Uji kecil dulu: `run --limit 1`, lalu sisanya. Ke substrat lain sebagai seed: `tools/make_seeds.py`. Peringatan: `suggest` untuk fokus selain tahap otomatis sebaiknya memakai `--region-auto` dan `--margin` (lihat [panduan_ml.md](panduan_ml.md)).
 
 ## 4. Menguji tanpa CST
 

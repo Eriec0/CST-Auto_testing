@@ -91,7 +91,7 @@ TRANSFORMS = {"bw_mhz": "log1p"}
 #   GPR punya gradien untuk dipelajari (BW langsung = 0 untuk sebagian besar sampel, sehingga datar).
 #   d_peak_fr_dbi = directivity di monitor terdekat frekuensi resonansi (penjaga pola radiasi).
 #   Gain (gain_fr_ieee_dbi) sengaja tidak dipakai sebagai constraint: >= 5 dBi untuk satu patch FR-4
-#   sulit tercapai (efisiensi radiasi di fr hanya sekitar 0,3-0,4); tentukan batasnya bersama pembimbing.
+#   sulit tercapai (efisiensi radiasi di fr hanya sekitar 0,3-0,4); tentukan batasnya sesuai kebutuhan aplikasi.
 # TAHAP 2: maksimalkan bandwidth dengan resonansi di dalam pita dan pencocokan terpenuhi.
 STAGES = [
     {"name": "tahap1_match",
@@ -145,8 +145,8 @@ BASE_PARAMS = dict(Lp=27.0, Wp=38.0, Lsl=12.0, Wsl=2.0, Dsl=9.0, LI=7.0)
 # Parameter ekstra (bukan geometri BO): tebal substrat dan lebar saluran 50 ohm (FR-4 1,6 mm: 3,11 mm, nilai macro).
 EXTRA_BASE = {"hs": 1.6, "Wf": 3.11}
 # Pita demonstrasi 2,4 sampai 2,6 GHz (tidak harus standar). Monitor farfield 1,5 sampai 3,5 GHz langkah 0,25 (9 titik, termasuk f0 = 2,5);
-# harus sama dengan FF_F_START, FF_F_STOP, FF_F_STEP, FF_F_MAIN di macro. bw_min_mhz dan gain_min_dbi hanya target SEKUNDER untuk `report` (perkiraan; kriteria utama desain bagus adalah RL, atas saran dosen).
-# Gain 3 dBi dipilih konservatif untuk satu patch FR-4 berloss (tan delta 0,025); ubah bersama pembimbing bila perlu.
+# harus sama dengan FF_F_START, FF_F_STOP, FF_F_STEP, FF_F_MAIN di macro. bw_min_mhz dan gain_min_dbi hanya target SEKUNDER untuk `report` (perkiraan; kriteria utama desain bagus adalah RL).
+# Gain 3 dBi dipilih konservatif untuk satu patch FR-4 berloss (tan delta 0,025); ubah sesuai kebutuhan aplikasi.
 CST = {"band_ghz": (2.4, 2.6), "rl_limit_db": -10.0, "f0_ghz": 2.5, "monitors_ghz": (1.5, 3.5, 0.25),
        "bw_min_mhz": 100.0, "gain_min_dbi": 3.0}
 

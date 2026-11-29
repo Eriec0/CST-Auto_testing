@@ -49,3 +49,18 @@ data/**/*.lock
 
 # Data uji alur offline (tools/test_flow.py, desain demo)
 data/DemoAnalytic/
+
+# ===== Dokumen kerja internal dan artefak build (tidak dipublikasikan) =====
+CLAUDE.md
+PROGRESS.md
+/release/
+/shots_g4/
+# Data mentah besar: bagikan lewat GitHub Release atau Zenodo (tools/package_dataset.py), bukan lewat git
+data/**/ff/
+data/**/eff/
+
+# Data studi sampingan (tidak dipublikasikan)
+data/MicrostripAntena_pilot_h/
+data/MicrostripAntena_control_tand/
+data/MicrostripAntena_RO4350B_fine/
+data/MicrostripAntena_RO4350B_tol/
